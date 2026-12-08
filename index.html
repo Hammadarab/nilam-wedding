@@ -774,6 +774,23 @@ document.querySelectorAll(".rs").forEach(b=>b.onclick=()=>{$("ans").textContent=
 addEventListener("scroll",()=>{const h=document.documentElement.scrollHeight-innerHeight;$("bar").style.transform=`scaleX(${h>0?scrollY/h:0})`},{passive:true});
 })();
 </script>
+<script>
+function shareWeddingInvitation() {
+  const message = `https://nilam-wedding-2026.vercel.app/
 
+We are delighted to welcome you to the union of Nilam and Mohammad Abbas
+
+Please be our guest to shower your blessings and prayers as the couple begins their new life under the graceful shade of Allah and Masoomeen❤️✨`;
+
+  window.open(
+    "https://wa.me/?text=" + encodeURIComponent(message),
+    "_blank"
+  );
+}
+</script>
+
+<button onclick="shareWeddingInvitation()">
+  SHARE INVITATION ON WHATSAPP
+</button>
 </body>
 </html>
