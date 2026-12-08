@@ -760,7 +760,7 @@ tick();setInterval(tick,1000);
 /* auto scroll: starts after the names appear, runs to the end, stops as soon as the visitor interacts */
 let sa=0,pos=0,lim=0,last=0;
 const stopSA=()=>{sa=0};
-let pz=0,rev=0;const stepSA=t=>{if(!sa)return;if(t<pz){last=t;requestAnimationFrame(stepSA);return}if(!rev&&$("date").querySelector(".hr").getBoundingClientRect().top<innerHeight*.55){rev=1;hs.forEach((h,i)=>setTimeout(h.fin,300+i*450));pz=t+4200}pos+=Math.min(t-last,50)*.035;last=t;if(pos>=lim){scrollTo({top:lim,behavior:"instant"});stopSA();return}scrollTo({top:pos,behavior:"instant"});requestAnimationFrame(stepSA)};
+let pz=0,rev=0;const stepSA=t=>{if(!sa)return;if(t<pz){last=t;requestAnimationFrame(stepSA);return}if(!rev&&$("date").querySelector(".hr").getBoundingClientRect().top<innerHeight*.55){rev=1;hs.forEach((h,i)=>setTimeout(h.fin,300+i*450));pz=t+4200}pos+=Math.min(t-last,50)*.10;last=t;if(pos>=lim){scrollTo({top:lim,behavior:"instant"});stopSA();return}scrollTo({top:pos,behavior:"instant"});requestAnimationFrame(stepSA)};
 const startSA=()=>{if(sa||document.body.classList.contains("locked"))return;sa=1;pos=scrollY;lim=document.documentElement.scrollHeight-innerHeight;last=performance.now();requestAnimationFrame(stepSA)};
 ["wheel","touchstart","keydown","mousedown"].forEach(v=>addEventListener(v,()=>{if(sa)stopSA()},{passive:true}));
 /* reveals, rsvp, progress */
